@@ -19,9 +19,6 @@
     "url": "https://github.com/minatopi/DiscordBot-notification/issues"
   },
   "homepage": "https://github.com/minatopi/DiscordBot-notification#readme",
-  "dependencies": {
-    "discord.js": "^14.28.1"
-  },
   "engines": {
     "node": "24.x"
   }
