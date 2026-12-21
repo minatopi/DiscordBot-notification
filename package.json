@@ -1,0 +1,28 @@
+{
+  "name": "discordbot-notification",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --check index.js",
+    "start": "node index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/minatopi/DiscordBot-notification.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/minatopi/DiscordBot-notification/issues"
+  },
+  "homepage": "https://github.com/minatopi/DiscordBot-notification#readme",
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
