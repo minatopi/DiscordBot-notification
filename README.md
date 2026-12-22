@@ -3,6 +3,6 @@ Render Web Service で Node 24、Build Command は npm ci、Start Command は np
 
 Vercel と同じ DISCORD_TOKEN と DISCORD_CHANNEL_ID を設定します。Discord Developer Portal の Bot で Message Content Intent を有効化し、Bot にチャンネルの閲覧・履歴の閲覧・送信・埋め込みリンクを許可します。
 
-通常は Discord の Interactions Endpoint URL から宛先を取得します。未設定の場合のみ ANALYZE_URL に https://本番ドメイン/api/analyze を指定します。
+Render の環境変数 ANALYZE_URL に https://本番ドメイン/api/analyze を必ず設定してください。通常投稿のレポートとAI分析はこのURLへ直接送信します。Discord の Interactions Endpoint URL はスラッシュコマンド専用で、末尾は /api/interactions です。
 
 指定チャンネルで「レポート」とだけ投稿すると即時日報、「@Bot 質問」でAI分析です。Render は署名とメッセージIDを Vercel に送ります。AI は指定チャンネルの全参加者が利用でき、質問と直前20件までの本文が OpenAI に送信されます。回答はチャンネルに公開されるため参加者に周知してください。Render のスリープ中は通常投稿を検知できません。スラッシュコマンドと20時台の配信は Vercel 側で独立して動作します。
