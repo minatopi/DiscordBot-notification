@@ -1,7 +1,7 @@
 ﻿const {createHmac}=require('node:crypto')
-function matches(message,guild,bot){
+function matches(message,guild){
   return !!guild && message.guildId===guild && !message.author.bot && !message.webhookId &&
-    (message.content.trim()==='レポート'||new RegExp('<@!?'+bot+'>').test(message.content))
+    !message.system && Boolean(message.content?.trim())
 }
 function request(message,env){
   const timestamp=String(Date.now())

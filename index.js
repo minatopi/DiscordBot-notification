@@ -12,12 +12,30 @@ function resolveGuild(){
     (client.guilds.cache.size===1?client.guilds.cache.first().id:null)
   if(!guild) console.error('Cannot identify server. Set DISCORD_GUILD_ID.')
 }
-client.once(Events.ClientReady,()=>{resolveGuild();console.info('Discord ready')})
+client.once(Events.ClientReady,async ()=>{
+  resolveGuild()
+  console.info('Discord ready')
+  const previous=new Map([
+    ['report','今日の差分とログを今すぐ表示'],
+    ['ranking','閲覧数の増加ランキング上位10件'],
+    ['ai','公開データと直前の会話をAIで分析（管理者向け）'],
+    ['help','コマンドと定時配信の案内']
+  ])
+  try {
+    const commands=await client.application.commands.fetch()
+    for(const command of commands.values()){
+      if(command.type===1 && previous.has(command.name) && previous.get(command.name)===command.description)
+        await command.delete()
+    }
+  } catch(error) {
+    console.warn('Legacy command cleanup failed',error.code)
+  }
+})
 client.on(Events.GuildCreate,resolveGuild)
 client.on(Events.GuildDelete,resolveGuild)
 client.on(Events.ShardDisconnect,event=>console.warn('Discord disconnected',event.code))
 client.on(Events.MessageCreate,async message=>{
-  if(!matches(message,guild,client.user.id)) return
+  if(!matches(message,guild)) return
   const reply=content=>message.reply({content,allowedMentions:{parse:[],repliedUser:false}})
   try {
     if(message.content.trim()!=='レポート') await reply('AIを起動します')
