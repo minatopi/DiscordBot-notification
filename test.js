@@ -1,13 +1,14 @@
 ﻿const assert=require('node:assert/strict')
 const {matches,request}=require('./relay')
-const message={guildId:'3',channelId:'1',author:{bot:false},content:' レポート '}
-assert.ok(matches(message,'1','42'))
-assert.ok(matches(message,'2','42'))
-assert.ok(!matches({...message,guildId:null},'1','42'))
-assert.ok(!matches({...message,webhookId:'8'},'1','42'))
-assert.ok(!matches({...message,content:'<@42> test'},'2','42'))
-assert.deepEqual(JSON.parse(request('123',{DISCORD_TOKEN:'mock'},'1').body),{messageId:'123',reportChannelId:'1'})
-assert.ok(!matches({...message,author:{bot:true}},'1','42'))
-assert.ok(!matches({...message,content:'レポートです'},'1','42'))
-assert.ok(matches({...message,content:'<@!42> test'},'1','42'))
-assert.deepEqual(JSON.parse(request('123',{DISCORD_TOKEN:'mock',DISCORD_CHANNEL_ID:'1'}).body),{messageId:'123'})
+const msg={guildId:'3',channelId:'1',id:'123',author:{bot:false},content:' レポート '}
+for(const content of ['レポート','<@42> test','<@!42> test']){
+  for(const channelId of ['1','2']){
+    const m={...msg,content,channelId}
+    assert.ok(matches(m,'3','42'))
+    assert.ok(!matches(m,'4','42'))
+    assert.ok(!matches({...m,author:{bot:true}},'3','42'))
+    assert.ok(!matches({...m,webhookId:'8'},'3','42'))
+    assert.equal(JSON.parse(request(m,{DISCORD_TOKEN:'mock'}).body).channelId,channelId)
+  }
+}
+assert.ok(!matches({...msg,content:'hello'},'3','42'))
