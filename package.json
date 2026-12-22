@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --check index.js",
+    "test": "node --check index.js && node test.js",
     "start": "node index.js"
   },
   "repository": {
@@ -19,6 +19,9 @@
     "url": "https://github.com/minatopi/DiscordBot-notification/issues"
   },
   "homepage": "https://github.com/minatopi/DiscordBot-notification#readme",
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  },
   "engines": {
     "node": "24.x"
   }
