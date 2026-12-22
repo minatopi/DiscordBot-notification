@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --check index.js && node test.js",
+    "test": "node --check index.js && node test.js && node scratch.test.js",
     "start": "node index.js"
   },
   "repository": {

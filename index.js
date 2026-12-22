@@ -47,5 +47,18 @@ client.on(Events.MessageCreate,async message=>{
     await reply('処理に失敗しました。少し待って再度お試しください。').catch(()=>console.error('Reply failed'))
   }
 })
-require('node:http').createServer((req,res)=>res.end(client.isReady()&&guild?'ready':'connecting')).listen(env.PORT||3000)
+const scratch=require('./scratch').scratchHandler(env,async (embed,nonce)=>{
+  const server=client.guilds.cache.get(guild)
+  if(!server || !client.isReady()) throw Error('Discord unavailable')
+  const target=server.channels.cache.filter(c=>c.type===0 && !c.nsfw &&
+    (c.id===server.systemChannelId || c.permissionsFor(server.roles.everyone)?.has('ViewChannel')) &&
+    c.permissionsFor(client.user)?.has(['ViewChannel','SendMessages','EmbedLinks']))
+    .sort((a,b)=>Number(b.id===server.systemChannelId)-Number(a.id===server.systemChannelId)||a.rawPosition-b.rawPosition).first()
+  if(!target) throw Error('No notification channel')
+  await target.send({embeds:[embed],allowedMentions:{parse:[]},nonce,enforceNonce:true})
+})
+require('node:http').createServer((req,res)=>{
+  if(req.url.split('?')[0]==='/scratch/check') return scratch(req,res)
+  res.end(client.isReady()&&guild?'ready':'connecting')
+}).listen(env.PORT||3000)
 client.login(env.DISCORD_TOKEN)
