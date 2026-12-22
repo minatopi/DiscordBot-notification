@@ -27,15 +27,12 @@ client.once(Events.ClientReady,async bot=>{
 client.on(Events.ShardDisconnect,event=>console.warn('Discord disconnected',event.code))
 client.on(Events.ShardResume,()=>console.info('Discord reconnected'))
 client.on(Events.MessageCreate,async message=>{
-  if(message.author.bot || message.webhookId) return
-  if(message.channelId!==env.DISCORD_CHANNEL_ID){
-    if(message.content.trim()==='レポート') console.warn('Report ignored: channel differs from DISCORD_CHANNEL_ID')
-    return
-  }
   if(!matches(message,env.DISCORD_CHANNEL_ID,client.user.id)) return
-  console.info(message.content.trim()==='レポート'?'Report request received':'Analysis request received')
+  const reportChannelId=message.content.trim()==='レポート'?message.channelId:undefined
+  if(reportChannelId) console.info('Report request received, source channel ID:',reportChannelId)
+  else console.info('Analysis request received')
   try {
-    const response=await fetch(env.ANALYZE_URL,request(message.id,env))
+    const response=await fetch(env.ANALYZE_URL,request(message.id,env,reportChannelId))
     if(!response.ok) throw Error('Vercel HTTP '+response.status)
     console.info('Vercel HTTP',response.status)
   } catch(error) {

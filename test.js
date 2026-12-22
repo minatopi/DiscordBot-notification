@@ -1,8 +1,12 @@
 ﻿const assert=require('node:assert/strict')
 const {matches,request}=require('./relay')
-const message={channelId:'1',author:{bot:false},content:' レポート '}
+const message={guildId:'3',channelId:'1',author:{bot:false},content:' レポート '}
 assert.ok(matches(message,'1','42'))
-assert.ok(!matches(message,'2','42'))
+assert.ok(matches(message,'2','42'))
+assert.ok(!matches({...message,guildId:null},'1','42'))
+assert.ok(!matches({...message,webhookId:'8'},'1','42'))
+assert.ok(!matches({...message,content:'<@42> test'},'2','42'))
+assert.deepEqual(JSON.parse(request('123',{DISCORD_TOKEN:'mock'},'1').body),{messageId:'123',reportChannelId:'1'})
 assert.ok(!matches({...message,author:{bot:true}},'1','42'))
 assert.ok(!matches({...message,content:'レポートです'},'1','42'))
 assert.ok(matches({...message,content:'<@!42> test'},'1','42'))
